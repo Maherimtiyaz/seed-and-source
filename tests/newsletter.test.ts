@@ -235,3 +235,12 @@ describe("missing settings", () => {
     assert.equal(subscribe.status, 500);
   });
 });
+
+describe("setting problems", () => {
+  test("health flags a Gmail FROM_EMAIL", async () => {
+    const { settingProblems } = await import("../functions/_lib/env.ts");
+    assert.equal(settingProblems({ FROM_EMAIL: "Seed <seednsource@gmail.com>", SITE_URL: "https://a.workers.dev" }).length, 1);
+    assert.equal(settingProblems({ FROM_EMAIL: "Seed & Source <onboarding@resend.dev>", SITE_URL: "https://a.workers.dev" }).length, 0);
+    assert.equal(settingProblems({ FROM_EMAIL: "hello@seedandsource.com", SITE_URL: "https://a.workers.dev/" }).length, 0);
+  });
+});

@@ -7,7 +7,7 @@
 
 import { onRequestGet as confirm } from "../functions/api/confirm.ts";
 import { onRequestPost as subscribe } from "../functions/api/subscribe.ts";
-import { missingSettings, type Env } from "../functions/_lib/env.ts";
+import { missingSettings, settingProblems, type Env } from "../functions/_lib/env.ts";
 
 export type WorkerEnv = Env & { ASSETS: { fetch(request: Request): Promise<Response> } };
 
@@ -23,7 +23,8 @@ export default {
     if (pathname === "/api/health") {
       // Which settings are configured (names only, never values), to debug a deploy.
       const missing = missingSettings(env);
-      return Response.json({ ok: missing.length === 0, missing, replyTo: Boolean(env.REPLY_TO) }, { headers: { "Cache-Control": "no-store" } });
+      const problems = settingProblems(env);
+      return Response.json({ ok: missing.length === 0 && problems.length === 0, missing, problems, replyTo: Boolean(env.REPLY_TO) }, { headers: { "Cache-Control": "no-store" } });
     }
     if (pathname.startsWith("/api/")) return new Response("Not found", { status: 404 });
     return env.ASSETS.fetch(request);

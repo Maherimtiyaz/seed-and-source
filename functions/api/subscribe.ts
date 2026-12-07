@@ -5,7 +5,7 @@
  * Always answers 200 for well-formed requests, so it never reveals who is subscribed.
  */
 
-import { sendEmail } from "../../scripts/lib/resend.ts";
+import { ResendError, sendEmail } from "../../scripts/lib/resend.ts";
 import { confirmEmail } from "../_lib/emails.ts";
 import { missingSettings, type PagesContext } from "../_lib/env.ts";
 import { createToken, EMAIL_RE } from "../_lib/token.ts";
@@ -38,12 +38,18 @@ export async function onRequestPost({ request, env }: PagesContext): Promise<Res
   const link = `${env.SITE_URL.replace(/\/$/, "")}/api/confirm?t=${encodeURIComponent(token)}`;
 
   const site = env.SITE_URL.replace(/\/$/, "");
-  await sendEmail(env.RESEND_API_KEY, {
-    from: env.FROM_EMAIL,
-    to: email,
-    ...(env.REPLY_TO ? { reply_to: env.REPLY_TO } : {}),
-    ...confirmEmail(link, site),
-  });
+  try {
+    await sendEmail(env.RESEND_API_KEY, {
+      from: env.FROM_EMAIL,
+      to: email,
+      ...(env.REPLY_TO ? { reply_to: env.REPLY_TO } : {}),
+      ...confirmEmail(link, site),
+    });
+  } catch (error) {
+    // Logged for the editor (Cloudflare → Worker → Logs); the reader just sees "try again".
+    console.error("subscribe: Resend refused the confirmation email", error instanceof ResendError ? `${error.status} ${error.message}` : error);
+    return json(502, { error: "We couldn't send the confirmation email. Please try again later." });
+  }
 
   return json(200, { ok: true });
 }
