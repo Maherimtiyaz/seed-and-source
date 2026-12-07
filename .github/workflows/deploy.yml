@@ -44,3 +44,5 @@ jobs:
           apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
           command: deploy
+          # Use the Wrangler pinned in package.json (v4 reads wrangler.jsonc; the action's default v3 doesn't).
+          wranglerVersion: "4.166.0"
