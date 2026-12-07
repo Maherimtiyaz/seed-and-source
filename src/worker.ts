@@ -24,6 +24,22 @@ export default {
       // Which settings are configured (names only, never values), to debug a deploy.
       const missing = missingSettings(env);
       const problems = settingProblems(env);
+      // ?deep=1 also asks Resend whether the key can manage contacts in the segment.
+      // Read-only; only the status and Resend's error message are returned, never contact data.
+      if (new URL(request.url).searchParams.get("deep") === "1" && missing.length === 0) {
+        const response = await fetch(`https://api.resend.com/contacts?segment_id=${encodeURIComponent(env.RESEND_SEGMENT_ID)}&limit=1`, {
+          headers: { Authorization: `Bearer ${env.RESEND_API_KEY}` },
+        });
+        if (!response.ok) {
+          let message = "";
+          try {
+            message = ((await response.json()) as { message?: string }).message ?? "";
+          } catch {
+            // no JSON body
+          }
+          problems.push(`Resend contacts check failed (${response.status}): ${message.slice(0, 200)}`);
+        }
+      }
       return Response.json({ ok: missing.length === 0 && problems.length === 0, missing, problems, replyTo: Boolean(env.REPLY_TO) }, { headers: { "Cache-Control": "no-store" } });
     }
     if (pathname.startsWith("/api/")) return new Response("Not found", { status: 404 });
