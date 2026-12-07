@@ -81,7 +81,8 @@ Free plan: up to 1,000 subscribers for newsletters. Check https://resend.com/pri
 
 The site runs as a **Cloudflare Worker** (`wrangler.jsonc`, `src/worker.ts`): it serves `dist/` and runs the
 signup API. If you rename the Worker in the dashboard, change `"name"` in `wrangler.jsonc` to match.
-Every push to `main` deploys it through GitHub Actions (`.github/workflows/deploy.yml`). One-time setup:
+Every push to `main` deploys it through Cloudflare's build (Worker → Settings → Build, connected to this repo).
+A manual backup deploy is in GitHub Actions (`.github/workflows/deploy.yml`). One-time setup for it:
 1. Cloudflare → My Profile → API Tokens → Create Token → template **Edit Cloudflare Workers** → Create. Copy it.
 2. Copy your **Account ID** from the Cloudflare dashboard home page (right side, or Workers & Pages overview).
 3. GitHub → `seed-and-source` → Settings → Secrets and variables → Actions → New repository secret:

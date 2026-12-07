@@ -6,9 +6,9 @@
 # wrangler.jsonc has keep_vars: true so deploys never remove them.
 name: Deploy to Cloudflare
 
+# Manual only: Cloudflare's own build (Workers Builds, connected to this repo) deploys every push to main.
+# Run this from GitHub → Actions → "Deploy to Cloudflare" → Run workflow if that build is ever disconnected.
 on:
-  push:
-    branches: [main]
   workflow_dispatch:
 
 concurrency:
