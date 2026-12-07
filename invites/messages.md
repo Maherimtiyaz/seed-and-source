@@ -1,7 +1,7 @@
 # Invitation messages
 
 Replace `[Name]` and the first line every time. Personal beats polished.
-Link: **https://seedandsource.com**
+Link: **https://seed-n-source.seednsource.workers.dev**
 
 ---
 
@@ -19,7 +19,7 @@ seven-minute read, and every claim links to where it came from.
 
 The first issue is about how Supabase grew from a single tagline.
 
-If that sounds like your kind of thing: https://seedandsource.com
+If that sounds like your kind of thing: https://seed-n-source.seednsource.workers.dev
 
 No pressure at all. And if you know a company whose story should be told, I'd love to hear it.
 
@@ -31,25 +31,25 @@ No pressure at all. And if you know a company whose story should be told, I'd lo
 
 > Building something on your own? Every Tuesday I break down one startup: how it found its
 > first customers, how it prices, and the stack it runs on. Every number sourced. Free:
-> https://seedandsource.com
+> https://seed-n-source.seednsource.workers.dev
 
 ## 3. Software engineers
 
 > Startup stories usually skip the engineering, and engineering blogs skip the business.
 > Seed & Source covers both: one company a week, from the first idea to the one technical decision
-> that held it all up. Free, weekly: https://seedandsource.com
+> that held it all up. Free, weekly: https://seed-n-source.seednsource.workers.dev
 
 ## 4. AI engineers
 
 > Every issue of Seed & Source has an AI Radar: 2–3 AI startups that did something notable that week,
 > with links to the primary sources. The main story goes deep on one company's stack and business. Free:
-> https://seedandsource.com
+> https://seed-n-source.seednsource.workers.dev
 
 ## 5. Tech, startup and business readers
 
 > Every company you admire was once a seed in the dark. Seed & Source is a free weekly newsletter that
 > digs up how one startup really grew: the story, the money and the tech, in plain English.
-> https://seedandsource.com
+> https://seed-n-source.seednsource.workers.dev
 
 ---
 
@@ -64,7 +64,7 @@ No pressure at all. And if you know a company whose story should be told, I'd lo
 > Free, every Tuesday. Every claim sourced. 🧵
 
 (Attach `invite-card.png`. Then 3–4 posts with the most surprising facts from Issue 01, each linked to its
-source, ending with "Subscribe free: https://seedandsource.com".)
+source, ending with "Subscribe free: https://seed-n-source.seednsource.workers.dev".)
 
 ## Launch post: LinkedIn
 
@@ -78,7 +78,7 @@ source, ending with "Subscribe free: https://seedandsource.com".)
 > Issue 01 traces how Supabase went from a single tagline to a $10.5B company.
 >
 > If you build, invest or are just curious how startups really grow, you're invited:
-> https://seedandsource.com
+> https://seed-n-source.seednsource.workers.dev
 
 (Attach `invite-card.png`. Post the link in the first comment if your reach drops when links are in the post.)
 
@@ -93,4 +93,4 @@ source, ending with "Subscribe free: https://seedandsource.com".)
 | AI engineers | X AI circles, Discord communities you're already active in, LinkedIn |
 | Startup and business readers | LinkedIn, founder WhatsApp/Slack groups you belong to, your email signature |
 
-Add this to your email signature: *Seed & Source: one startup a week, from seed to stack. seedandsource.com*
+Add this to your email signature: *Seed & Source: one startup a week, from seed to stack. seed-n-source.seednsource.workers.dev*

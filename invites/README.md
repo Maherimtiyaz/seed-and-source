@@ -1,7 +1,7 @@
 # Invitations
 
 How to invite people to Seed & Source. Every invitation sends people to the landing page
-(`https://seedandsource.com`), where they sign up and confirm by email. **You never add
+(`https://seed-n-source.seednsource.workers.dev` until you buy a domain), where they sign up and confirm by email. **You never add
 anyone to the list yourself.** People join only by confirming their own email (double opt-in).
 That keeps you legal (CAN-SPAM, GDPR) and keeps Resend from flagging your domain.
 
@@ -27,9 +27,9 @@ That keeps you legal (CAN-SPAM, GDPR) and keeps Resend from flagging your domain
 
 ## Before the domain is live
 
-Until your domain is connected, the site lives at `https://<project>.pages.dev`. Replace
-`https://seedandsource.com` in `invite-email.html` (the "Deliver my paper" button) and in
-your messages with that address while you test.
+`invite-email.html` and `messages.md` point to the live address, `https://seed-n-source.seednsource.workers.dev`.
+Until you verify a domain in Resend, confirmation emails only reach the address your Resend account uses,
+so test with that address first. When the domain is live, replace the workers.dev address in both files.
 
 ## Changing the domain
 
