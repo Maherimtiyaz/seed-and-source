@@ -221,3 +221,17 @@ describe("worker", () => {
     assert.deepEqual(served, ["/"]);
   });
 });
+
+describe("missing settings", () => {
+  test("health lists missing setting names, and confirm fails gracefully", async () => {
+    const worker = (await import("../src/worker.ts")).default;
+    const env = { SITE_URL: "https://s.co", ASSETS: { fetch: async () => new Response("asset") } } as never;
+    const health = (await (await worker.fetch(new Request("https://s.co/api/health"), env)).json()) as { ok: boolean; missing: string[] };
+    assert.equal(health.ok, false);
+    assert.deepEqual(health.missing, ["RESEND_API_KEY", "RESEND_SEGMENT_ID", "FROM_EMAIL", "CONFIRM_SECRET"]);
+    const confirm = await worker.fetch(new Request("https://s.co/api/confirm?t=x"), env);
+    assert.equal(confirm.headers.get("location"), "https://s.co/confirmed.html?status=error");
+    const subscribe = await worker.fetch(new Request("https://s.co/api/subscribe", { method: "POST", body: '{"email":"a@b.co"}' }), env);
+    assert.equal(subscribe.status, 500);
+  });
+});

@@ -7,11 +7,16 @@
 
 import { sendEmail, subscribeContact } from "../../scripts/lib/resend.ts";
 import { welcomeEmail } from "../_lib/emails.ts";
-import type { PagesContext } from "../_lib/env.ts";
+import { missingSettings, type PagesContext } from "../_lib/env.ts";
 import { verifyToken } from "../_lib/token.ts";
 
 export async function onRequestGet({ request, env }: PagesContext): Promise<Response> {
   const url = new URL(request.url);
+  const missing = missingSettings(env);
+  if (missing.length > 0) {
+    console.error("confirm: missing settings", missing.join(", "));
+    return Response.redirect(`${url.origin}/confirmed.html?status=error`, 303);
+  }
   const site = env.SITE_URL.replace(/\/$/, "");
   const email = await verifyToken(url.searchParams.get("t") ?? "", env.CONFIRM_SECRET);
   if (!email) return Response.redirect(`${site}/confirmed.html?status=expired`, 303);

@@ -7,7 +7,7 @@
 
 import { onRequestGet as confirm } from "../functions/api/confirm.ts";
 import { onRequestPost as subscribe } from "../functions/api/subscribe.ts";
-import type { Env } from "../functions/_lib/env.ts";
+import { missingSettings, type Env } from "../functions/_lib/env.ts";
 
 export type WorkerEnv = Env & { ASSETS: { fetch(request: Request): Promise<Response> } };
 
@@ -19,6 +19,11 @@ export default {
     }
     if (pathname === "/api/confirm") {
       return request.method === "GET" ? confirm({ request, env }) : new Response("Method not allowed", { status: 405, headers: { Allow: "GET" } });
+    }
+    if (pathname === "/api/health") {
+      // Which settings are configured (names only, never values), to debug a deploy.
+      const missing = missingSettings(env);
+      return Response.json({ ok: missing.length === 0, missing, replyTo: Boolean(env.REPLY_TO) }, { headers: { "Cache-Control": "no-store" } });
     }
     if (pathname.startsWith("/api/")) return new Response("Not found", { status: 404 });
     return env.ASSETS.fetch(request);

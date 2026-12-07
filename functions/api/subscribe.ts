@@ -7,7 +7,7 @@
 
 import { sendEmail } from "../../scripts/lib/resend.ts";
 import { confirmEmail } from "../_lib/emails.ts";
-import type { PagesContext } from "../_lib/env.ts";
+import { missingSettings, type PagesContext } from "../_lib/env.ts";
 import { createToken, EMAIL_RE } from "../_lib/token.ts";
 
 function json(status: number, body: unknown): Response {
@@ -27,6 +27,12 @@ export async function onRequestPost({ request, env }: PagesContext): Promise<Res
 
   const email = typeof body.email === "string" ? body.email.trim().toLowerCase() : "";
   if (!EMAIL_RE.test(email) || email.length > 254) return json(400, { error: "Enter a valid email address." });
+
+  const missing = missingSettings(env);
+  if (missing.length > 0) {
+    console.error("subscribe: missing settings", missing.join(", "));
+    return json(500, { error: "Signup isn't set up yet. Please try again later." });
+  }
 
   const token = await createToken(email, env.CONFIRM_SECRET);
   const link = `${env.SITE_URL.replace(/\/$/, "")}/api/confirm?t=${encodeURIComponent(token)}`;
